@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Bağlantı — Yapay Ama Komik</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="Yapay Ama Komik logosu">
+    <div>
+      <h1>Bağlantı adımı</h1>
+      <p class="slogan">Yapay Ama Komik Yayın Masası</p>
+    </div>
+  </header>
+  <p id="msg">Bu sayfa, hesap bağlama sırasında yönlendirme adresi olarak kullanılır. Bu sayfanın tam adresini kopyalayıp Mac mini'deki bağlantı aracına yapıştır. Adres hiçbir yere gönderilmez.</p>
+  <p lang="en">This page is the OAuth redirect target of the channel owner's private publishing tool. Copy this page's full address into the local connect tool. The address is not sent anywhere.</p>
+  <p><button id="copy" type="button">Adresi kopyala / Copy address</button></p>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(location.href);
+      document.getElementById('copy').textContent = 'Kopyalandı / Copied';
+    });
+  </script>
+</main>
+</body>
+</html>
